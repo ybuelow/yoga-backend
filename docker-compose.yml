@@ -1,0 +1,29 @@
+version: '3.5'
+
+services:
+    pois-service-template:
+        container_name: pois-service-template
+        image: ghcr.io/felamanagementag/pois-service-template:latest
+        environment:
+            DB_HOST: timetable-db
+            DB_PORT: 3306
+            DB_USERNAME: root
+            DB_PASSWORD: fela
+            DB_NAME: poisdata
+        logging:
+            driver: 'json-file'
+            options:
+                max-size: '50m'
+                max-file: '10'
+        networks:
+            - pois-backend
+            - fela-mqtt-net
+        ports:
+            - '3007:3007'
+
+networks:
+    pois-backend:
+        name: fela_pois-backend
+        external: true
+    fela-mqtt-net:
+        external: true
